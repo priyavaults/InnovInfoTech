@@ -138,8 +138,8 @@ h6 { font-size: var(--font-size-base); }
 
 /* Navigation - EXACT match to original React design */
 .navbar {
-    background-color: var(--background);
-    border-bottom: 1px solid var(--border);
+    background-color: var(--background) !important;
+    border-bottom: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
     position: sticky;
     top: 0;
@@ -164,6 +164,20 @@ h6 { font-size: var(--font-size-base); }
 .navbar-brand img {
     height: 40px;
     width: auto;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2833, 37, 41, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 .navbar-nav {
@@ -197,24 +211,34 @@ h6 { font-size: var(--font-size-base); }
     color: var(--primary);
 }
 
-.navbar-toggler {
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.25rem 0.5rem;
-    cursor: pointer;
-}
-
 .navbar-collapse {
-    display: flex;
+    flex-grow: 1;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
 }
 
 .navbar-collapse .navbar-nav {
     margin-right: auto;
-    margin-left: 2rem;
+}
+
+/* Responsive navigation */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+    }
+    
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.75rem 0;
+        margin: 0.25rem 0;
+        width: 100%;
+        text-align: left;
+    }
 }
 
 /* Buttons - EXACT match to original */
