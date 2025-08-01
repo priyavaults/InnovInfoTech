@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Star, Building, TrendingUp, Rocket } from 'lucide-react';
-import { heroData, statsData, testimonialsData, caseStudyData, whyInnovInfoData, whoWeServeData } from '../mock';
+import { heroData, statsData, testimonialsData, successStoriesData, whyInnovInfoData, whoWeServeData } from '../mock';
 
 const IconMap = {
   Building,
