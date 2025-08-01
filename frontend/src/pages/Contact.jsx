@@ -253,28 +253,28 @@ const Contact = () => {
                 <h3 className="text-xl font-bold text-gray-900 mb-6">Connect Online</h3>
                 <div className="space-y-4">
                   <a
-                    href={`https://www.linkedin.com/in/${contactData.linkedin}`}
+                    href={`https://www.linkedin.com/company/innovinfotech/`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:border-cyan-300 hover:bg-cyan-50 transition-all duration-200"
                   >
                     <Linkedin className="text-blue-600" size={20} />
                     <div>
-                      <h4 className="font-semibold text-gray-900">LinkedIn</h4>
-                      <p className="text-gray-600 text-sm">Connect with Priya</p>
+                      <h4 className="font-semibold text-gray-900">InnovInfo</h4>
+                      <p className="text-gray-600 text-sm">Company Page</p>
                     </div>
                   </a>
                   
                   <a
-                    href={`https://${contactData.website}`}
+                    href={`https://www.linkedin.com/company/nexbyteiq/`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:border-cyan-300 hover:bg-cyan-50 transition-all duration-200"
                   >
-                    <Globe className="text-cyan-600" size={20} />
+                    <Linkedin className="text-blue-600" size={20} />
                     <div>
-                      <h4 className="font-semibold text-gray-900">Website</h4>
-                      <p className="text-gray-600 text-sm">{contactData.website}</p>
+                      <h4 className="font-semibold text-gray-900">NexByte Solutions</h4>
+                      <p className="text-gray-600 text-sm">Company Page</p>
                     </div>
                   </a>
                 </div>
