@@ -633,7 +633,26 @@ section {
     animation: fadeInUp 0.6s ease-out;
 }
 
-/* Responsive Design */
+/* Enhanced Responsive Design */
+@media (max-width: 1200px) {
+    .display-4 { font-size: 3rem; }
+    .display-5 { font-size: 2.5rem; }
+    .display-6 { font-size: 2rem; }
+}
+
+@media (max-width: 992px) {
+    .hero-section { padding: 80px 0 60px; }
+    .hero-section h1 { font-size: 3rem; }
+    .display-4 { font-size: 2.5rem; }
+    .display-5 { font-size: 2rem; }
+    .display-6 { font-size: 1.75rem; }
+    .lead { font-size: 1.2rem; }
+    
+    .navbar-nav .nav-link { margin: 0 0.5rem; }
+    .icon-box { width: 64px; height: 64px; }
+    .cta-section { padding: 80px 0; }
+}
+
 @media (max-width: 768px) {
     .hero-section {
         padding: 60px 0 40px;
@@ -641,19 +660,40 @@ section {
     
     .hero-section h1 {
         font-size: 2.5rem;
+        line-height: 1.2;
     }
     
-    .display-4 {
-        font-size: 2.5rem;
+    .display-4 { font-size: 2.25rem; }
+    .display-5 { font-size: 1.875rem; }
+    .display-6 { font-size: 1.5rem; }
+    
+    .lead { 
+        font-size: 1.1rem;
+        line-height: 1.6;
     }
     
-    .display-5 {
-        font-size: 2rem;
-    }
+    .stat-item h3 { font-size: 2.5rem; }
+    .btn-gradient { padding: 10px 20px; }
+    .card-body { padding: 1.5rem; }
+    .icon-box { width: 56px; height: 56px; }
+    .icon-box i { font-size: 1.5rem; }
     
-    .stat-item h3 {
-        font-size: 2.5rem;
+    .cta-section { padding: 60px 0; }
+    
+    .navbar-collapse {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
     }
+}
+
+@media (max-width: 576px) {
+    .hero-section h1 { font-size: 2rem; }
+    .display-4 { font-size: 2rem; }
+    .display-5 { font-size: 1.5rem; }
+    .display-6 { font-size: 1.25rem; }
+    .stat-item h3 { font-size: 2rem; }
+    .btn-gradient { font-size: 0.9rem; }
 }
 
 /* Enhanced Form Styles */
