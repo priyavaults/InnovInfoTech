@@ -133,8 +133,11 @@ export const aboutData = {
 export const contactData = {
   phone: "+91 98-4040-8480",
   email: "priyab@innovinfo.com",
-  website: "www.innovinfo.com",
   linkedin: "priya-coach-consultant",
+  companies: {
+    innovinfo: "https://www.linkedin.com/company/innovinfotech/",
+    nexbyte: "https://www.linkedin.com/company/nexbyteiq/"
+  },
   location: "Coimbatore, Tamil Nadu, India",
   office: {
     address: "Coimbatore, Tamil Nadu, India",
