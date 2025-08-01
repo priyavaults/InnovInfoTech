@@ -4,6 +4,17 @@ import { Award, CheckCircle, Target, Eye, Heart, ArrowRight } from 'lucide-react
 import { aboutData } from '../mock';
 
 const About = () => {
+  const certifications = [
+    { name: "PMP", fullName: "Project Management Professional (PMP)" },
+    { name: "SAFe", fullName: "Certified SAFe® 6 Agilist" },
+    { name: "CSPO", fullName: "Certified Scrum Product Owner (CSPO)" },
+    { name: "CSM", fullName: "Certified ScrumMaster (CSM)" },
+    { name: "ICP-ATF", fullName: "ICAgile Certified Professional – Agile Team Facilitation" },
+    { name: "ICP-CAT", fullName: "ICAgile Certified Professional – Coaching Agile Transformations" },
+    { name: "ICP-AC", fullName: "ICAgile Certified Professional – Agile Coaching" },
+    { name: "RSG", fullName: "Certificate of Attendance – Regional Scrum Gathering, Chennai" }
+  ];
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -58,18 +69,20 @@ const About = () => {
                 </ul>
               </div>
               
-              {/* Certifications Section */}
+              {/* Professional Certifications Section */}
               <div className="mb-6">
-                <h4 className="font-semibold text-gray-900 mb-3">Certifications & Recognition:</h4>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  {/* Placeholder for certification logos */}
-                  {[1, 2, 3, 4].map((cert, index) => (
-                    <div key={index} className="bg-gray-100 rounded-lg p-4 flex items-center justify-center h-16">
-                      <span className="text-gray-500 text-xs">Cert Logo {cert}</span>
+                <h4 className="font-semibold text-gray-900 mb-4">Professional Certifications:</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                  {certifications.map((cert, index) => (
+                    <div key={index} className="bg-gradient-to-br from-gray-50 to-cyan-50 rounded-lg p-3 text-center hover:shadow-md transition-all duration-200">
+                      <div className="text-xs font-bold text-cyan-700 mb-1">{cert.name}</div>
+                      <div className="text-xs text-gray-600 leading-tight">{cert.fullName}</div>
                     </div>
                   ))}
                 </div>
-                <ul className="space-y-2">
+                
+                <h4 className="font-semibold text-gray-900 mb-3">Recognition & Awards:</h4>
+                <ul className="space-y-2 mb-6">
                   {aboutData.founder.awards.map((award, index) => (
                     <li key={index} className="flex items-center text-gray-600">
                       <Award className="text-yellow-500 mr-2" size={16} />
@@ -81,8 +94,8 @@ const About = () => {
               
               {/* Link to Journey Page */}
               <Link
-                to="/about/priya-journey"
-                className="inline-flex items-center space-x-2 text-cyan-600 hover:text-cyan-700 font-semibold text-lg border-2 border-cyan-600 hover:border-cyan-700 px-6 py-3 rounded-lg transition-all duration-200"
+                to="/about/priya"
+                className="inline-flex items-center space-x-2 text-cyan-600 hover:text-cyan-700 font-semibold text-lg border-2 border-cyan-600 hover:border-cyan-700 px-6 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-50"
               >
                 <span>To know more, Read Priya's Journey</span>
                 <ArrowRight size={20} />
