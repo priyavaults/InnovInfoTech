@@ -15,17 +15,20 @@ export const statsData = [
   { number: "10+", label: "AI-Powered SaaS Products" }
 ];
 
-export const servicesData = [
+// Core Services Data
+export const coreServicesData = [
   {
     id: 1,
     title: "Strategic Coaching & Mentoring",
+    slug: "strategic-coaching",
     description: "Build future-ready teams and accelerate results with proven coaching methodologies.",
     features: ["Feedforward Coaching", "Shift-Left Thinking", "Team Alignment", "Leadership Development"],
     icon: "Users"
   },
   {
     id: 2,
-    title: "Digital Transformation",
+    title: "Digital Transformation Consulting",
+    slug: "digital-transformation",
     description: "Find and fix workflow bottlenecks with practical AI-powered solutions.",
     features: ["Workflow Optimization", "AI Integration", "Process Automation", "Change Management"],
     icon: "Zap"
@@ -33,13 +36,19 @@ export const servicesData = [
   {
     id: 3,
     title: "Agile Project Leadership",
+    slug: "agile-leadership",
     description: "Deliver projects faster with expert agile facilitation and MVP roadmaps.",
     features: ["Sprint Management", "Stakeholder Alignment", "Rapid MVP Launch", "Risk Mitigation"],
     icon: "Target"
-  },
+  }
+];
+
+// Tech-Driven Solutions Data
+export const techServicesData = [
   {
     id: 4,
     title: "SaaS & Product Development",
+    slug: "saas-development",
     description: "Rapid MVP creation and custom digital tools for operational impact.",
     features: ["MVP Development", "Custom Solutions", "Scalable Architecture", "Market Validation"],
     icon: "Code"
@@ -47,6 +56,7 @@ export const servicesData = [
   {
     id: 5,
     title: "AI-Enabled Process Optimization",
+    slug: "ai-optimization",
     description: "Cut costs, boost efficiency, and automate routine work with AI solutions.",
     features: ["Process Reengineering", "Cost Reduction", "Workflow Automation", "ROI Optimization"],
     icon: "Brain"
@@ -54,11 +64,15 @@ export const servicesData = [
   {
     id: 6,
     title: "Team Empowerment & Workflow Automation",
+    slug: "team-empowerment",
     description: "Leadership programs and automation for high-velocity performance.",
     features: ["Leadership Training", "Culture Building", "Performance Optimization", "Engagement"],
     icon: "Rocket"
   }
 ];
+
+// Combined services for legacy compatibility
+export const servicesData = [...coreServicesData, ...techServicesData];
 
 export const testimonialsData = [
   {
