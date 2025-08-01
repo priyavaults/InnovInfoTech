@@ -1,14 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Star, Users, Zap, Target, Code, Brain, Rocket } from 'lucide-react';
-import { heroData, statsData, servicesData, testimonialsData, caseStudyData } from '../mock';
+import { ArrowRight, CheckCircle, Star, Building, TrendingUp, Rocket } from 'lucide-react';
+import { heroData, statsData, testimonialsData, caseStudyData, whyInnovInfoData, whoWeServeData } from '../mock';
 
 const IconMap = {
-  Users,
-  Zap,
-  Target,
-  Code,
-  Brain,
+  Building,
+  TrendingUp,
   Rocket
 };
 
@@ -62,37 +59,68 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Services Overview */}
+      {/* Why InnovInfo Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Our Core Services
+            <h2 className="text-4xl font-bold text-gray-900 mb-2">
+              {whyInnovInfoData.title}
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Coaching is our passion—Digital innovation is our profession. 
-              Choose from tailored solutions for ambitious startups, MSMEs, and growing businesses.
+            <div className="w-32 h-1 bg-red-500 mx-auto mb-6"></div>
+            <h3 className="text-2xl font-semibold text-gray-800 mb-4">
+              {whyInnovInfoData.subtitle}
+            </h3>
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-12">
+              {whyInnovInfoData.description}
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {servicesData.map((service) => {
-              const Icon = IconMap[service.icon];
+          <div className="grid md:grid-cols-3 gap-8">
+            {whyInnovInfoData.points.map((point, index) => (
+              <div key={index} className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div className="w-3 h-3 bg-gray-800 rounded-full mb-6"></div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">
+                  {point.title}:
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {point.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Who We Serve Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              {whoWeServeData.title}
+            </h2>
+            <p className="text-xl text-gray-600">
+              {whoWeServeData.subtitle}
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {whoWeServeData.segments.map((segment, index) => {
+              const Icon = IconMap[segment.icon];
               return (
-                <div key={service.id} className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+                <div key={index} className="bg-gradient-to-br from-gray-50 to-cyan-50 rounded-xl p-8 hover:shadow-lg transition-all duration-300">
                   <div className="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center mb-6">
                     <Icon className="text-white" size={28} />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-4">
-                    {service.title}
+                    {segment.title}
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    {service.description}
+                    {segment.description}
                   </p>
-                  <ul className="space-y-2">
-                    {service.features.slice(0, 3).map((feature, index) => (
-                      <li key={index} className="flex items-center text-sm text-gray-600">
-                        <CheckCircle className="text-cyan-500 mr-2" size={16} />
+                  <ul className="space-y-3">
+                    {segment.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-start text-sm text-gray-600">
+                        <CheckCircle className="text-cyan-500 mr-2 mt-0.5 flex-shrink-0" size={16} />
                         {feature}
                       </li>
                     ))}
@@ -101,21 +129,11 @@ const Home = () => {
               );
             })}
           </div>
-          
-          <div className="text-center mt-12">
-            <Link
-              to="/services"
-              className="inline-flex items-center space-x-2 text-cyan-600 hover:text-cyan-700 font-semibold text-lg"
-            >
-              <span>Explore All Services</span>
-              <ArrowRight size={20} />
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* Case Study Highlight */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
           <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-2xl p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -152,7 +170,7 @@ const Home = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
@@ -165,7 +183,7 @@ const Home = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             {testimonialsData.map((testimonial) => (
-              <div key={testimonial.id} className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+              <div key={testimonial.id} className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
                 <div className="flex mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="text-yellow-400 fill-current" size={20} />
