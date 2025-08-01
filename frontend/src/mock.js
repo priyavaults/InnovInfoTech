@@ -201,15 +201,27 @@ export const whoWeServeData = {
   ]
 };
 
-export const caseStudyData = {
-  title: "ProInspec: Transforming Field Inspections with Smart Automation",
-  challenge: "Facing delays and tedious manual reporting, our client needed a way to streamline their entire field inspection process.",
-  solution: "By spearheading the development of ProInspec, we delivered a user-friendly platform that automated report generation, slashed turnaround times by 40%, and empowered teams to work smarter.",
-  results: [
-    "40% faster reporting",
-    "Streamlined operations", 
-    "Improved accuracy and compliance",
-    "Enhanced team productivity"
-  ],
-  impact: "ProInspec isn't just another tool—it's a game-changer for fast, efficient field operations."
+// Success Stories Section Data
+export const successStoriesData = {
+  title: "Success Stories",
+  subtitle: "Real transformations, measurable results",
+  stories: [
+    {
+      id: 1,
+      title: "ProInspec: Transforming Field Inspections with Smart Automation",
+      client: "ProInspec UK",
+      industry: "Field Inspection Services",
+      challenge: "Facing delays and tedious manual reporting, our client needed a way to streamline their entire field inspection process.",
+      solution: "By spearheading the development of ProInspec, we delivered a user-friendly platform that automated report generation, slashed turnaround times by 40%, and empowered teams to work smarter.",
+      results: [
+        "40% faster reporting",
+        "Streamlined operations", 
+        "Improved accuracy and compliance",
+        "Enhanced team productivity"
+      ],
+      impact: "ProInspec isn't just another tool—it's a game-changer for fast, efficient field operations."
+    }
+  ]
 };
+
+export const caseStudyData = successStoriesData.stories[0]; // For legacy compatibility
