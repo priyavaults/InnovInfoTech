@@ -142,15 +142,61 @@ export const contactData = {
   }
 };
 
-export const caseStudyData = {
-  title: "ProInspec: Transforming Field Inspections with Smart Automation",
-  challenge: "Facing delays and tedious manual reporting, our client needed a way to streamline their entire field inspection process.",
-  solution: "By spearheading the development of ProInspec, we delivered a user-friendly platform that automated report generation, slashed turnaround times by 40%, and empowered teams to work smarter.",
-  results: [
-    "40% faster reporting",
-    "Streamlined operations",
-    "Improved accuracy and compliance",
-    "Enhanced team productivity"
-  ],
-  impact: "ProInspec isn't just another tool—it's a game-changer for fast, efficient field operations."
+// Why InnovInfo Section Data
+export const whyInnovInfoData = {
+  title: "Why InnovInfo?",
+  subtitle: "Coaching is our passion—Digital innovation is our profession.",
+  description: "We uniquely bridge the gap between people and technology to unlock measurable business momentum.",
+  points: [
+    {
+      title: "Strategic Delivery Coaching",
+      description: "Drive high-velocity execution with proven feedforward and shift-left frameworks."
+    },
+    {
+      title: "AI-Powered Digital Solutions", 
+      description: "Automation and tools designed for scale—no unnecessary lock-ins."
+    },
+    {
+      title: "Integrated Growth Ecosystems",
+      description: "Unified people-tech strategies amplify your business impact."
+    }
+  ]
+};
+
+// Who We Serve Section Data
+export const whoWeServeData = {
+  title: "Who We Serve",
+  subtitle: "Tailored solutions for every growth stage",
+  segments: [
+    {
+      title: "Startups & Early-Stage Ventures",
+      description: "Launch AI-powered MVPs—fast validation, lean execution",
+      features: [
+        "Launch AI-powered MVPs—fast validation, lean execution",
+        "Align teams with pioneering feedforward coaching", 
+        "Optimize costs and scale without added complexity"
+      ],
+      icon: "Rocket"
+    },
+    {
+      title: "MSMEs (Micro, Small & Medium Enterprises)",
+      description: "Affordable, business-friendly digital transformation",
+      features: [
+        "Affordable, business-friendly digital transformation",
+        "Automate repetitive processes to boost productivity",
+        "Leadership coaching for a future-ready, growth mindset"
+      ],
+      icon: "Building"
+    },
+    {
+      title: "Established Businesses",
+      description: "Integrate advanced AI for data-driven efficiency",
+      features: [
+        "Integrate advanced AI for data-driven efficiency",
+        "Executive coaching to lead company-wide transformation",
+        "Custom SaaS solutions—modernize legacy systems, stay competitive"
+      ],
+      icon: "TrendingUp"
+    }
+  ]
 };
