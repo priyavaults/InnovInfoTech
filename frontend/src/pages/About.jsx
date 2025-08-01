@@ -1,5 +1,6 @@
 import React from 'react';
-import { Award, CheckCircle, Target, Eye, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Award, CheckCircle, Target, Eye, Heart, ArrowRight } from 'lucide-react';
 import { aboutData } from '../mock';
 
 const About = () => {
@@ -56,8 +57,18 @@ const About = () => {
                   ))}
                 </ul>
               </div>
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-3">Recognition & Awards:</h4>
+              
+              {/* Certifications Section */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-gray-900 mb-3">Certifications & Recognition:</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                  {/* Placeholder for certification logos */}
+                  {[1, 2, 3, 4].map((cert, index) => (
+                    <div key={index} className="bg-gray-100 rounded-lg p-4 flex items-center justify-center h-16">
+                      <span className="text-gray-500 text-xs">Cert Logo {cert}</span>
+                    </div>
+                  ))}
+                </div>
                 <ul className="space-y-2">
                   {aboutData.founder.awards.map((award, index) => (
                     <li key={index} className="flex items-center text-gray-600">
@@ -67,6 +78,15 @@ const About = () => {
                   ))}
                 </ul>
               </div>
+              
+              {/* Link to Journey Page */}
+              <Link
+                to="/about/priya-journey"
+                className="inline-flex items-center space-x-2 text-cyan-600 hover:text-cyan-700 font-semibold text-lg border-2 border-cyan-600 hover:border-cyan-700 px-6 py-3 rounded-lg transition-all duration-200"
+              >
+                <span>To know more, Read Priya's Journey</span>
+                <ArrowRight size={20} />
+              </Link>
             </div>
           </div>
         </div>
