@@ -113,35 +113,77 @@ html {
     }
 }
 
-.text-primary {
-    color: var(--primary-color) !important;
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
 }
 
-.bg-primary {
-    background-color: var(--primary-color) !important;
+h1 { font-size: 3.5rem; font-weight: 800; }
+h2 { font-size: 2.75rem; font-weight: 700; }
+h3 { font-size: 2.25rem; font-weight: 600; }
+h4 { font-size: 1.875rem; font-weight: 600; }
+h5 { font-size: 1.5rem; font-weight: 600; }
+h6 { font-size: 1.25rem; font-weight: 600; }
+
+.display-1 { font-size: 6rem; font-weight: 900; }
+.display-2 { font-size: 5.5rem; font-weight: 800; }
+.display-3 { font-size: 4.5rem; font-weight: 800; }
+.display-4 { font-size: 3.5rem; font-weight: 800; }
+.display-5 { font-size: 3rem; font-weight: 700; }
+.display-6 { font-size: 2.5rem; font-weight: 700; }
+
+.lead {
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--muted-color);
 }
 
-/* Gradient Styles */
+/* Enhanced Color Classes */
+.text-primary { color: var(--primary-color) !important; }
+.text-secondary { color: var(--secondary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; }
+.bg-secondary { background-color: var(--secondary-color) !important; }
+
+/* Enhanced Gradient Styles */
 .btn-gradient {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
     border: none;
     color: white;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    text-transform: none;
+    letter-spacing: 0.025em;
 }
 
 .btn-gradient:hover {
-    background: linear-gradient(135deg, #0891b2, #2563eb);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--gradient-mid) 50%, var(--secondary-light) 100%);
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn-gradient:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
 }
 
 .bg-gradient {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%) !important;
 }
 
 .bg-gradient-light {
-    background: linear-gradient(135deg, #ecfeff, #dbeafe) !important;
+    background: linear-gradient(135deg, 
+        rgba(0, 188, 212, 0.05) 0%, 
+        rgba(0, 188, 212, 0.08) 50%, 
+        rgba(21, 101, 192, 0.05) 100%) !important;
 }
 
 /* Hero Section */
