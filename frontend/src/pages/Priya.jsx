@@ -225,13 +225,13 @@ const Priya = () => {
               <Mail className="text-white mx-auto mb-2" size={20} />
               <span className="text-white text-sm block">priyab@innovinfo.com</span>
             </a>
-            <a href="https://www.innovinfo.com" target="_blank" rel="noopener noreferrer" className="bg-white bg-opacity-20 rounded-lg p-4 hover:bg-opacity-30 transition-all duration-200">
-              <Globe className="text-white mx-auto mb-2" size={20} />
-              <span className="text-white text-sm block">www.innovinfo.com</span>
-            </a>
-            <a href="https://www.linkedin.com/in/priya-coach-consultant" target="_blank" rel="noopener noreferrer" className="bg-white bg-opacity-20 rounded-lg p-4 hover:bg-opacity-30 transition-all duration-200">
+            <a href="https://www.linkedin.com/company/innovinfotech/" target="_blank" rel="noopener noreferrer" className="bg-white bg-opacity-20 rounded-lg p-4 hover:bg-opacity-30 transition-all duration-200">
               <Linkedin className="text-white mx-auto mb-2" size={20} />
-              <span className="text-white text-sm block">LinkedIn Profile</span>
+              <span className="text-white text-sm block">InnovInfo</span>
+            </a>
+            <a href="https://www.linkedin.com/company/nexbyteiq/" target="_blank" rel="noopener noreferrer" className="bg-white bg-opacity-20 rounded-lg p-4 hover:bg-opacity-30 transition-all duration-200">
+              <Linkedin className="text-white mx-auto mb-2" size={20} />
+              <span className="text-white text-sm block">NexByte Solutions</span>
             </a>
           </div>
         </div>
