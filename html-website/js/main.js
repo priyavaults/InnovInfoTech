@@ -101,25 +101,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Stats counter animation
+    // Stats counter animation - DISABLED to show correct numbers
     function animateStats() {
-        const stats = document.querySelectorAll('.stat-item h3');
-        stats.forEach(stat => {
-            const target = parseInt(stat.textContent.replace(/\D/g, ''));
-            if (target > 0) {
-                let current = 0;
-                const increment = target / 50; // Slower animation
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        stat.textContent = stat.textContent.replace(/\d+/, target);
-                        clearInterval(timer);
-                    } else {
-                        stat.textContent = stat.textContent.replace(/\d+/, Math.ceil(current));
-                    }
-                }, 30);
-            }
-        });
+        // Animation disabled to show correct statistics
+        return;
     }
 
     // Trigger stats animation when stats section is visible
