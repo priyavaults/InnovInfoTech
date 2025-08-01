@@ -292,41 +292,143 @@ p {
     background-color: var(--gray-50);
 }
 
-/* Enhanced Gradient Styles */
+/* Buttons - Matching Original Design */
+.btn {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--rounded-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
 .btn-gradient {
-    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
-    border: none;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: white;
-    font-weight: 600;
-    padding: 12px 30px;
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: var(--shadow-md);
-    text-transform: none;
-    letter-spacing: 0.025em;
+    border: none;
+    box-shadow: var(--shadow-sm);
 }
 
 .btn-gradient:hover {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--gradient-mid) 50%, var(--secondary-light) 100%);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-xl);
-}
-
-.btn-gradient:active {
-    transform: translateY(0);
     box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+    color: white;
 }
 
-.bg-gradient {
-    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%) !important;
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: transparent;
 }
 
-.bg-gradient-light {
-    background: linear-gradient(135deg, 
-        rgba(0, 188, 212, 0.05) 0%, 
-        rgba(0, 188, 212, 0.08) 50%, 
-        rgba(21, 101, 192, 0.05) 100%) !important;
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-light {
+    background-color: white;
+    color: var(--primary-color);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-light:hover {
+    background-color: var(--gray-50);
+    color: var(--primary-dark);
+}
+
+/* Hero Section - Matching Original */
+.hero-section {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--gray-50) 100%);
+    padding: 5rem 0 4rem 0;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.hero-section .lead {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+}
+
+/* Cards - Matching Original Design */
+.card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--rounded-xl);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    border-color: var(--gray-300);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Icon Box - Matching Original */
+.icon-box {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: var(--rounded-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.icon-box i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+/* Process Steps - Matching Original */
+.process-step {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin: 0 auto 1rem auto;
+}
+
+/* Result Check Marks */
+.result-check {
+    width: 24px;
+    height: 24px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    flex-shrink: 0;
 }
 
 /* Enhanced Hero Section */
