@@ -27,14 +27,6 @@ const Footer = () => {
               >
                 <Linkedin size={20} />
               </a>
-              <a
-                href={`https://${contactData.website}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-cyan-400 transition-colors duration-200"
-              >
-                <Globe size={20} />
-              </a>
             </div>
           </div>
 
@@ -101,6 +93,31 @@ const Footer = () => {
                 <span className="text-gray-300 text-sm">{contactData.location}</span>
               </div>
             </div>
+            
+            {/* Company Links */}
+            <div className="mt-6">
+              <h4 className="text-sm font-semibold text-gray-300 mb-3">Company Pages</h4>
+              <div className="space-y-2">
+                <a
+                  href={contactData.companies.innovinfo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm"
+                >
+                  <Linkedin size={14} />
+                  <span>InnovInfo</span>
+                </a>
+                <a
+                  href={contactData.companies.nexbyte}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm"
+                >
+                  <Linkedin size={14} />
+                  <span>NexByte Solutions</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -126,7 +143,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-8 pt-8 text-center">
           <p className="text-gray-400 text-sm">
-            © 2024 InnovInfo Tech (NexByte Solutions). All rights reserved. | 
+            © 2024 InnovInfo (Unit of Nextbyte Private Limited.) | 
             Empowering growth through people-first coaching and digital innovation.
           </p>
         </div>
