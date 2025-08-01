@@ -132,40 +132,60 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Case Study Highlight */}
+      {/* Success Stories Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-2xl p-8 md:p-12">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                  {caseStudyData.title}
-                </h2>
-                <p className="text-gray-600 mb-6">
-                  {caseStudyData.challenge}
-                </p>
-                <p className="text-gray-700 mb-8">
-                  {caseStudyData.solution}
-                </p>
-                <p className="text-lg font-semibold text-cyan-700 italic">
-                  {caseStudyData.impact}
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-6">Key Results:</h3>
-                <ul className="space-y-4">
-                  {caseStudyData.results.map((result, index) => (
-                    <li key={index} className="flex items-center text-gray-700">
-                      <div className="w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center mr-4 text-sm font-bold">
-                        ✓
-                      </div>
-                      {result}
-                    </li>
-                  ))}
-                </ul>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              {successStoriesData.title}
+            </h2>
+            <p className="text-xl text-gray-600">
+              {successStoriesData.subtitle}
+            </p>
+          </div>
+          
+          {successStoriesData.stories.map((story) => (
+            <div key={story.id} className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-2xl p-8 md:p-12 mb-8">
+              <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                  <div className="mb-4">
+                    <span className="bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full text-sm font-medium">
+                      {story.industry}
+                    </span>
+                  </div>
+                  <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                    {story.title}
+                  </h3>
+                  <div className="mb-6">
+                    <h4 className="font-semibold text-gray-900 mb-2">Challenge:</h4>
+                    <p className="text-gray-600 mb-4">
+                      {story.challenge}
+                    </p>
+                    <h4 className="font-semibold text-gray-900 mb-2">Solution:</h4>
+                    <p className="text-gray-700 mb-6">
+                      {story.solution}
+                    </p>
+                  </div>
+                  <p className="text-lg font-semibold text-cyan-700 italic">
+                    {story.impact}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-gray-900 mb-6">Key Results:</h4>
+                  <ul className="space-y-4">
+                    {story.results.map((result, index) => (
+                      <li key={index} className="flex items-center text-gray-700">
+                        <div className="w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center mr-4 text-sm font-bold">
+                          ✓
+                        </div>
+                        {result}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
