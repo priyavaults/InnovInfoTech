@@ -1,17 +1,82 @@
 // Main JavaScript for InnovInfo Website
 
-// Smooth scrolling for anchor links
+// Page transition functionality
+function initPageTransitions() {
+    // Create transition overlay
+    const transitionOverlay = document.createElement('div');
+    transitionOverlay.className = 'page-transition';
+    transitionOverlay.innerHTML = '<div class="spinner"></div>';
+    document.body.appendChild(transitionOverlay);
+
+    // Handle navigation links
+    const navLinks = document.querySelectorAll('a[href$=".html"], a[href="/"], a[href="index.html"]');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            
+            // Skip if it's the current page
+            if (href === window.location.pathname.split('/').pop() || 
+                (href === 'index.html' && window.location.pathname.endsWith('/')) ||
+                (href === '/' && window.location.pathname.endsWith('/'))) {
+                return;
+            }
+            
+            // Skip external links
+            if (this.hostname !== window.location.hostname) {
+                return;
+            }
+            
+            e.preventDefault();
+            
+            // Show transition
+            transitionOverlay.classList.add('active');
+            
+            // Add slight delay for smooth transition
+            setTimeout(() => {
+                window.location.href = href;
+            }, 300);
+        });
+    });
+}
+
+// Smooth scroll to top on page load
+function smoothScrollToTop() {
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    
+    // Smooth scroll to top
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// Initialize everything when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scroll to top
+    smoothScrollToTop();
+    
+    // Initialize page transitions
+    initPageTransitions();
+    
     // Initialize tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
     var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
 
+    // Add staggered animations to cards
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.classList.add(`stagger-${Math.min(index + 1, 4)}`);
+    });
+
     // Add fade-in animation to elements as they come into view
     const observerOptions = {
         threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
+        rootMargin: '0px 0px -50px 0px'
     };
 
     const observer = new IntersectionObserver(function(entries) {
@@ -23,16 +88,16 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
 
     // Observe elements for animation
-    const animateElements = document.querySelectorAll('.card, .stat-item, .icon-box');
+    const animateElements = document.querySelectorAll('.card, .stat-item, .icon-box, .cert-card');
     animateElements.forEach(el => observer.observe(el));
 
     // Navbar background change on scroll
     window.addEventListener('scroll', function() {
         const navbar = document.querySelector('.navbar');
         if (window.scrollY > 50) {
-            navbar.classList.add('shadow-sm');
+            navbar.classList.add('shadow-lg');
         } else {
-            navbar.classList.remove('shadow-sm');
+            navbar.classList.remove('shadow-lg');
         }
     });
 
@@ -43,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const target = parseInt(stat.textContent.replace(/\D/g, ''));
             if (target > 0) {
                 let current = 0;
-                const increment = target / 100;
+                const increment = target / 50; // Slower animation
                 const timer = setInterval(() => {
                     current += increment;
                     if (current >= target) {
@@ -52,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     } else {
                         stat.textContent = stat.textContent.replace(/\d+/, Math.ceil(current));
                     }
-                }, 20);
+                }, 30);
             }
         });
     }
@@ -63,13 +128,42 @@ document.addEventListener('DOMContentLoaded', function() {
         const statsObserver = new IntersectionObserver(function(entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    animateStats();
+                    setTimeout(animateStats, 200); // Delay for better effect
                     statsObserver.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.5 });
         
         statsObserver.observe(statsSection);
+    }
+
+    // Add hover effects to navigation links
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-1px)';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+
+// Page visibility handling for smooth transitions
+document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') {
+        // Page became visible, ensure smooth entry
+        document.body.style.opacity = '1';
+    }
+});
+
+// Handle back/forward navigation
+window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+        // Page was loaded from cache
+        smoothScrollToTop();
+        document.body.style.opacity = '1';
     }
 });
 
@@ -227,9 +321,9 @@ function smoothScrollTo(elementId) {
     }
 }
 
-// Add click handlers for CTA buttons
+// Add click handlers for CTA buttons with smooth animation
 document.addEventListener('DOMContentLoaded', function() {
-    const ctaButtons = document.querySelectorAll('a[href="contact.html"]');
+    const ctaButtons = document.querySelectorAll('a[href="contact.html"], .btn-gradient');
     ctaButtons.forEach(button => {
         button.addEventListener('click', function(e) {
             // Add a subtle animation effect
@@ -263,12 +357,26 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+// Smooth accordion animations
+document.addEventListener('DOMContentLoaded', function() {
+    const accordionButtons = document.querySelectorAll('.accordion-button');
+    accordionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Add smooth transition effect
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 100);
+        });
+    });
+});
+
 // Service Worker Registration (for PWA features)
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
         navigator.serviceWorker.register('/sw.js').then(function(registration) {
             console.log('ServiceWorker registration successful');
-        }, function(err) {
+        }).catch(function(err) {
             console.log('ServiceWorker registration failed: ', err);
         });
     });
